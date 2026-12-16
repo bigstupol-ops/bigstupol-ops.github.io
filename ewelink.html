@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skippy - eWeLink sign-in</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b1220;color:#e8f1ff;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+.c{max-width:460px;padding:28px;border:1px solid #2a3a55;border-radius:16px;background:#111a2c}h1{font-size:20px;margin:0 0 10px}p{color:#9fb0c8;line-height:1.5}</style>
+</head><body><div class="c"><h1>Passing your eWeLink sign-in to Skippy…</h1>
+<p id="m">This page hands the one-time code straight to Skippy's server at home. It only works on the home Wi-Fi, and the code lasts 30 seconds.</p></div>
+<script>
+// Redirect target registered in the eWeLink developer app. eWeLink sends ?code=...&region=...&state=... here; the code expires
+// in 30 s, so forward it at once to the one-off sign-in listener on the home server (python3 ~/skippy_ewelink.py signin).
+var q = location.search;
+if (/[?&]code=/.test(q)) {
+  location.replace('http://192.168.4.59:8104/ewelink/callback' + q);
+} else {
+  document.getElementById('m').textContent = 'Nothing to pass on: open this page by signing in from Skippy\'s eWeLink link.';
+}
+</script>
+</body></html>
